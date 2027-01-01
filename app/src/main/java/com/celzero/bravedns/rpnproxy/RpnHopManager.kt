@@ -4,7 +4,6 @@ import com.celzero.bravedns.util.Logger
 import com.celzero.bravedns.util.Logger.LOG_TAG_PROXY
 import com.celzero.bravedns.database.WgHopMap
 import com.celzero.bravedns.database.WgHopMapRepository
-import com.celzero.bravedns.service.ProxyManager.ID_WG_BASE
 import com.celzero.bravedns.service.VpnController
 import com.celzero.bravedns.service.WireguardManager
 import com.celzero.bravedns.service.WireguardManager.INVALID_CONF_ID
@@ -234,7 +233,8 @@ object RpnHopManager: KoinComponent {
 
     private fun toId(id: String): Int {
         return try {
-            val configId = id.substring(ID_WG_BASE.length)
+            if (!id.startsWith(ID_RPN)) return INVALID_CONF_ID
+            val configId = id.substring(ID_RPN.length)
             configId.toIntOrNull() ?: INVALID_CONF_ID
         } catch (e: Exception) {
             Logger.i(LOG_TAG_PROXY, "$TAG err converting string id to int: $id, ${e.message}")
